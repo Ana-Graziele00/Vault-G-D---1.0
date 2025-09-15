@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault G&D - Sua Loja de Moda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Tela de Carregamento -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="logo-container">
+                <div class="gd-text">GD</div>
+                <div class="leading-text">Vault</div>
+            </div>
+
+            <div class="loader-container">
+                <div class="loader"></div>
+                <p class="loading-text">Leading</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="main-content">
+        <!-- Notificação de item adicionado -->
+        <div class="notification" id="notification">
+            <div class="notification-content">
+                <i class="fas fa-check-circle"></i>
+                <span>Item adicionado ao carrinho!</span>
+            </div>
+        </div>
+
+        <!-- Overlay para modais -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Carrinho de compras -->
+        <div class="cart-modal" id="cart-modal">
+            <div class="cart-header">
+                <h2 class="cart-title">Seu carrinho</h2>
+                <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Seu carrinho está vazio</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span class="cart-total-label">Total:</span>
+                    <span class="cart-total-price" id="cart-total-price">R$ 0,00</span>
+                </div>
+                <a href="pagamento.html" id="finalizarCompra" class="btn-finalizar">Finalizar Compra</a>
+            </div>
+        </div>
+
+        <!-- Modal de Produto -->
+        <div class="product-modal" id="product-modal">
+            <div class="product-modal-header">
+                <h2 class="product-modal-title" id="product-modal-title">Nome do Produto</h2>
+                <button class="close-product-modal" id="close-product-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="product-modal-content">
+                <div class="product-modal-image" id="product-modal-image"></div>
+                <div class="product-modal-details">
+                    <p class="product-modal-price" id="product-modal-price">R$ 0,00</p>
+                    <div class="product-modal-rating">
+                        <div class="product-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="product-modal-reviews">(42 avaliações)</span>
+                    </div>
+                    <p class="product-modal-description" id="product-modal-description">
+                        Descrição do produto será exibida aqui.
+                    </p>
+                    <button class="addToCart-modal" id="add-to-cart-modal">
+                        <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header com menu hambúrguer -->
+        <header>
+            <div class="header-container">
+                <button class="hamburger" id="hamburger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </button>
+
+                <a href="#" class="logo">
+                    <span class="vault-text">Vault</span>
+                    <span class="gold-d">G</span>
+                    <span class="gold-ampersand">&</span>
+                    <span class="gold-d">D</span>
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li>
+                        <a href="#" class="nav-link" data-category="feminino"><i class="fas fa-female"></i> Feminina</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-link" data-category="feminino">Vestidos</a>
+                            <a href="#" class="submenu-link" data-category="feminino">Blusas</a>
+                            <a href="#" class="submenu-link" data-category="feminino">Calças</a>
+                            <a href="#" class="submenu-link" data-category="feminino">Saias</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-category="masculino"><i class="fas fa-male"></i> Masculina</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-link" data-category="masculino">Camisas</a>
+                            <a href="#" class="submenu-link" data-category="masculino">Calças</a>
+                            <a href="#" class="submenu-link" data-category="masculino">Bermudas</a>
+                            <a href="#" class="submenu-link" data-category="masculino">Blazers</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-category="moletom"><i class="fas fa-tshirt"></i> Moletom</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-link" data-filter="moletom">Moletom com capuz</a>
+                            <a href="#" class="submenu-link" data-filter="moletom">Moletom sem capuz</a>
+                            <a href="#" class="submenu-link" data-filter="moletom">Conjuntos</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-category="calcados"><i class="fas fa-shoe-prints"></i> Calçados</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-link" data-filter="calcados">Tênis</a>
+                            <a href="#" class="submenu-link" data-filter="calcados">Sapatos</a>
+                            <a href="#" class="submenu-link" data-filter="calcados">Sandálias</a>
+                            <a href="#" class="submenu-link" data-filter="calcados">Chinelos</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-category="acessorios"><i class="fas fa-gem"></i> Acessórios</a>
+                        <div class="submenu">
+                            <a href="#" class="submenu-link" data-filter="acessorios">Bolsas</a>
+                            <a href="#" class="submenu-link" data-filter="acessorios">Óculos</a>
+                            <a href="#" class="submenu-link" data-filter="acessorios">Relógios</a>
+                            <a href="#" class="submenu-link" data-filter="acessorios">Joias</a>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" id="cart-link"><i class="fas fa-shopping-cart"></i> Carrinho</a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" id="orders-link"><i class="fas fa-clipboard-check"></i> Pedidos finalizados</a>
+                    </li>
+                </ul>
+
+                <div class="header-actions">
+                    <!-- Botão de busca mobile -->
+                    <button class="mobile-search-btn" id="mobileSearchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                    <!-- Container de busca -->
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Buscar..." id="search-input">
+                        <button class="search-btn" id="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <!-- Botões existentes -->
+                    <button class="login-btn" id="loginBtn" onclick="window.location.href='login.html'">
+                    <i class="fas fa-user"></i> Entrar
+                    </button>
+                    <button class="cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                        
+                    </button>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section com Carrossel -->
+        <section class="hero-carousel">
+            <div class="carousel-slides">
+                <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <div class="carousel-content">
+                        <h1>Moda que expressa sua personalidade</h1>
+                        <p>Descubra as últimas tendências em roupas, calçados e acessórios com até 30% de desconto na nova coleção</p>
+                        <button class="hero-btn">Ver coleção</button>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <div class="carousel-content">
+                        <h1>Nova coleção verão 2025</h1>
+                        <p>Peças leves e coloridas para você brilhar nesta estação</p>
+                        <button class="hero-btn pulse-effect">Comprar agora</button>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <div class="carousel-content">
+                        <h1>Ofertas exclusivas</h1>
+                        <p>Aproveite descontos especiais em itens selecionados por tempo limitado</p>
+                        <button class="hero-btn">Aproveitar ofertas</button>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                    <div class="carousel-content">
+                        <h1>Frete grátis em todo o site</h1>
+                        <p>Em compras acima de R$ 199,90 para todo o Brasil</p>
+                        <button class="hero-btn">Fazer compras</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-nav carousel-prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="carousel-nav carousel-next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="carousel-dots">
+                <div class="carousel-dot active" data-slide="0"></div>
+                <div class="carousel-dot" data-slide="1"></div>
+                <div class="carousel-dot" data-slide="2"></div>
+                <div class="carousel-dot" data-slide="3"></div>
+            </div>
+        </section>
+
+        <!-- Filtros de Categoria -->
+        <section class="filters">
+            <h2 class="filter-title">Filtrar por categoria</h2>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="feminino">Feminino</button>
+                <button class="filter-btn" data-filter="masculino">Masculino</button>
+                <button class="filter-btn" data-filter="calcados">Calçados</button>
+                <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+                <button class="filter-btn" data-filter="moletom">Moletom</button>
+            </div>
+        </section>
+
+        <!-- Grid de Produtos -->
+        <section class="products" id="productsContainer">
+            <!-- Produtos serão inseridos via JavaScript -->
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Vault G&D</h3>
+                    <p>Sua loja de moda com as melhores tendências e preços acessíveis.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links rápidos</h3>
+                    <a href="#">Sobre nós</a>
+                    <a href="#">Perguntas frequentes</a>
+                    <a href="#">Trocas e devoluções</a>
+                    <a href="#">Entregas</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Categorias</h3>
+                    <a href="#" data-category="feminino">Roupas femininas</a>
+                    <a href="#" data-category="masculino">Roupas masculinas</a>
+                    <a href="#" data-category="calcados">Calçados</a>
+                    <a href="#" data-category="acessorios">Acessórios</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua da Moda, 123</p>
+                    <p><i class="fas fa-phone"></i> (11) 9999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@vaultgd.com</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Vault G&D - Todos os direitos reservados</p>
+            </div>
+        </footer>
+    </div>
+
+
+
+    <script src="script.js"></script>
+    <script>
+        // JavaScript para controlar a transição entre a tela de splash e o conteúdo principal
+        setTimeout(function() {
+            document.getElementById('splash-screen').style.opacity = '0';
+            setTimeout(function() {
+                document.getElementById('splash-screen').style.display = 'none';
+                document.getElementById('main-content').style.opacity = '1';
+
+                // Restaura o overflow do body para permitir scrolling
+                document.body.style.overflow = 'auto';
+            }, 800);
+        }, 3000); // 3 segundos para a tela de splash
+
+        // ADICIONE ESTE CÓDIGO AQUI:
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            // Força o recarregamento da página de cadastro para evitar cache
+            window.location.href = 'cadastro.html?' + new Date().getTime();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | Vault G&D</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #05071e;
+            color: #f8f9fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Efeito de partículas holográficas */
+        
+        .holographic-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .h-particle {
+            position: absolute;
+            background: rgba(92, 107, 192, 0.15);
+            border-radius: 50%;
+            animation: hologramFloat 20s infinite linear;
+            box-shadow: 0 0 15px rgba(92, 107, 192, 0.3);
+        }
+        
+        @keyframes hologramFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Efeito de grade holográfica */
+        
+        .holographic-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(92, 107, 192, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 107, 192, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            opacity: 0.3;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 20s infinite linear;
+        }
+        
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+        /* Container principal */
+        
+        .payment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        /* Header da página */
+        
+        .payment-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .payment-title {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #26f7fe, #a78344);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(38, 247, 254, 0.3);
+            animation: titleGlow 3s infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 5px 15px rgba(38, 247, 254, 0.3);
+            }
+            100% {
+                text-shadow: 0 5px 25px rgba(38, 247, 254, 0.6), 0 0 30px rgba(167, 131, 68, 0.4);
+            }
+        }
+        
+        .payment-subtitle {
+            color: #ccc;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* Seção de métodos de pagamento */
+        
+        .payment-methods {
+            background: rgba(14, 17, 53, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(38, 247, 254, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-methods::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(38, 247, 254, 0.1), transparent);
+            animation: shimmerLine 3s infinite;
+        }
+        
+        @keyframes shimmerLine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #26f7fe;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(45deg, #26f7fe, #a78344);
+            border-radius: 3px;
+        }
+        
+        .method-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .method-option:hover {
+            transform: translateY(-5px);
+            border-color: rgba(38, 247, 254, 0.5);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .method-option.selected {
+            border-color: #26f7fe;
+            background: rgba(38, 247, 254, 0.1);
+            box-shadow: 0 0 20px rgba(38, 247, 254, 0.3);
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(38, 247, 254, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: #26f7fe;
+        }
+        
+        .method-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .method-description {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        /* Formulários de pagamento */
+        
+        .payment-form {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f8f9fa;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(38, 247, 254, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #26f7fe;
+            box-shadow: 0 0 20px rgba(38, 247, 254, 0.5);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        /* Resumo do pedido */
+        
+        .order-summary {
+            background: rgba(14, 17, 53, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(167, 131, 68, 0.2);
+            align-self: start;
+            position: sticky;
+            top: 30px;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #a78344;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .summary-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(45deg, #a78344, #c9a66b);
+            border-radius: 3px;
+        }
+        
+        .summary-items {
+            margin-bottom: 25px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .summary-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #f8f9fa;
+        }
+        
+        .item-price {
+            color: #26f7fe;
+            font-weight: 600;
+        }
+        
+        .item-quantity {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .summary-totals {
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .total-label {
+            color: #ccc;
+        }
+        
+        .total-value {
+            color: #f8f9fa;
+            font-weight: 500;
+        }
+        
+        .grand-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #a78344;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(167, 131, 68, 0.3);
+        }
+        /* Botão de finalizar compra */
+        
+        .complete-payment {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(45deg, #26f7fe, #1a8f9e);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .complete-payment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .complete-payment:hover::before {
+            left: 100%;
+        }
+        
+        .complete-payment:hover {
+            background: linear-gradient(45deg, #1a8f9e, #26f7fe);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(38, 247, 254, 0.5);
+        }
+        /* Responsividade */
+        
+        @media (max-width: 900px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                position: relative;
+                top: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .payment-title {
+                font-size: 2rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .payment-methods,
+            .order-summary {
+                padding: 20px;
+            }
+        }
+        /* Efeitos de foco para elementos selecionados */
+        
+        .credit-card {
+            transition: all 0.5s ease;
+        }
+        
+        .credit-card.focused {
+            transform: perspective(1000px) rotateY(10deg);
+            box-shadow: 0 15px 35px rgba(38, 247, 254, 0.4);
+        }
+        /* Animação de confirmação */
+        
+        @keyframes confirmBounce {
+            0%,
+            20%,
+            53%,
+            80%,
+            100% {
+                transform: translate3d(0, 0, 0);
+            }
+            40%,
+            43% {
+                transform: translate3d(0, -15px, 0);
+            }
+            70% {
+                transform: translate3d(0, -7px, 0);
+            }
+            90% {
+                transform: translate3d(0, -3px, 0);
+            }
+        }
+        
+        .confirm-animation {
+            animation: confirmBounce 1s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Efeitos de fundo -->
+    <div class="holographic-grid"></div>
+    <div class="holographic-particles" id="holographicParticles"></div>
+
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1 class="payment-title">Finalizar Compra</h1>
+            <p class="payment-subtitle">Complete seu pedido escolhendo a forma de pagamento e preenchendo os dados necessários</p>
+        </div>
+
+        <div class="payment-methods">
+            <h2 class="section-title">Método de Pagamento</h2>
+
+            <div class="method-option selected" data-method="pix">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3 class="method-name">Pix</h3>
+                </div>
+                <p class="method-description">Pagamento instantâneo e seguro. Aprovação imediata.</p>
+                <div class="payment-form" id="pix-form">
+                    <p>Ao finalizar a compra, um QR Code será gerado para você efetuar o pagamento.</p>
+                </div>
+            </div>
+
+            <div class="method-option" data-method="debit">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="method-name">Cartão de Débito</h3>
+                </div>
+                <p class="method-description">Pagamento rápido e prático com cartão de débito.</p>
+                <div class="payment-form" id="debit-form">
+                    <div class="form-group">
+                        <label for="debit-number">Número do Cartão</label>
+                        <input type="text" id="debit-number" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label for="debit-name">Nome no Cartão</label>
+                        <input type="text" id="debit-name" class="form-control" placeholder="Como está no cartão">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="debit-expiry">Validade</label>
+                            <input type="text" id="debit-expiry" class="form-control" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="debit-cvv">CVV</label>
+                            <input type="text" id="debit-cvv" class="form-control" placeholder="000" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="method-option" data-method="credit">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="method-name">Cartão de Crédito</h3>
+                </div>
+                <p class="method-description">Pague parcelado com seu cartão de crédito.</p>
+                <div class="payment-form" id="credit-form">
+                    <div class="form-group">
+                        <label for="credit-number">Número do Cartão</label>
+                        <input type="text" id="credit-number" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label for="credit-name">Nome no Cartão</label>
+                        <input type="text" id="credit-name" class="form-control" placeholder="Como está no cartão">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="credit-expiry">Validade</label>
+                            <input type="text" id="credit-expiry" class="form-control" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="credit-cvv">CVV</label>
+                            <input type="text" id="credit-cvv" class="form-control" placeholder="000" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumo do Pedido -->
+        <div class="order-summary">
+            <h2 class="summary-title">Resumo do Pedido</h2>
+            <div class="summary-items" id="summaryItems">
+                <!-- Os itens do carrinho serão inseridos via JS -->
+            </div>
+            <div class="summary-totals">
+                <div class="total-row">
+                    <span class="total-label">Subtotal</span>
+                    <span class="total-value" id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Frete</span>
+                    <span class="total-value" id="frete">R$ 0,00</span>
+                </div>
+                <div class="grand-total">
+                    Total: <span id="grandTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="complete-payment" id="completePaymentBtn">Finalizar Pagamento</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Partículas holográficas dinâmicas
+        const container = document.getElementById('holographicParticles');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.classList.add('h-particle');
+            const size = Math.random() * 8 + 4;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = '100%';
+            p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            container.appendChild(p);
+        }
+
+        // Alternar métodos de pagamento
+        const methodOptions = document.querySelectorAll('.method-option');
+        methodOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                methodOptions.forEach(o => {
+                    o.classList.remove('selected');
+                    const form = o.querySelector('.payment-form');
+                    if (form) form.style.display = 'none';
+                });
+                option.classList.add('selected');
+                const form = option.querySelector('.payment-form');
+                if (form) form.style.display = 'block';
+            });
+        });
+
+        // Preencher resumo do pedido com dados do localStorage (do carrinho)
+        const summaryItems = document.getElementById('summaryItems');
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let subtotal = 0;
+
+        if (cart.length === 0) {
+            summaryItems.innerHTML = '<p class="empty-cart-message">Seu carrinho está vazio</p>';
+        } else {
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.classList.add('summary-item');
+
+                // Extrair o valor numérico do preço
+                const priceValue = parseFloat(item.price.replace('R$ ', '').replace(',', '.'));
+                const itemTotal = priceValue * item.quantity;
+                subtotal += itemTotal;
+
+                div.innerHTML = `
+                    <img class="item-image" src="${item.image}" alt="${item.name}">
+                    <div class="item-details">
+                        <p class="item-name">${item.name}</p>
+                        <p class="item-quantity">Qtd: ${item.quantity}</p>
+                        <p class="item-price">R$ ${itemTotal.toFixed(2).replace('.', ',')}</p>
+                    </div>
+                `;
+                summaryItems.appendChild(div);
+            });
+        }
+
+        document.getElementById('subtotal').textContent = 'R$ ' + subtotal.toFixed(2).replace('.', ',');
+        const frete = subtotal > 0 ? 15 : 0;
+        document.getElementById('frete').textContent = 'R$ ' + frete.toFixed(2).replace('.', ',');
+        document.getElementById('grandTotal').textContent = 'R$ ' + (subtotal + frete).toFixed(2).replace('.', ',');
+
+        // Clique para finalizar pagamento
+        document.getElementById('completePaymentBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio. Adicione produtos antes de finalizar a compra.');
+                return;
+            }
+
+            alert('Pagamento realizado com sucesso! Obrigado por comprar na Vault G&D 💙');
+            localStorage.removeItem('cart');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>
